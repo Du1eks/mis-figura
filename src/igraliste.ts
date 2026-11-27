@@ -8,7 +8,7 @@ const STANJA: (keyof Stanje)[] = ['unosi', 'kuva', 'cilj', 'gladan', 'noc', 'lab
 const koren = document.getElementById('igraliste')!
 koren.innerHTML = `
   <h1>Miš sa mozgom</h1>
-  <div id="mis" style="cursor:pointer"></div>
+  <div id="mis" style="cursor:pointer;width:436px"></div>
   <p id="dogadjaji">Događaj: </p>
   <p id="stanja">Stanje: </p>
   <p><code id="izlaz"></code></p>`

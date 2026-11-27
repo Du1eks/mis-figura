@@ -1,12 +1,12 @@
 // React omotač oko tela: aplikacija drži mozak (da mu javlja događaje), komponenta samo crta miša.
-// const mozak = useMemo(() => napraviMozak(), []);  <MisFigura mozak={mozak} onClick={() => mozak.javi('klik')} />
+// Mozak napraviti u useEffect (ne useMemo), da ga StrictMode ne uništi:  <MisFigura mozak={mozak} onClick={() => mozak.javi('klik')} />
 import { useEffect, useRef } from 'react'
 import type { Mozak } from './mozak.ts'
 import { napraviTelo } from './telo.ts'
 
-export function MisFigura({ mozak, sirina = 436, klipovi, className, onClick }: {
+export function MisFigura({ mozak, sirina, klipovi, className, onClick }: {
   mozak: Mozak
-  sirina?: number
+  sirina?: number // px; bez nje širinu daje CSS (className), visina ide sama iz odnosa
   klipovi?: string // URL foldera sa klipovima (podrazumevano /klipovi/)
   className?: string
   onClick?: () => void

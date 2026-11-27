@@ -1,8 +1,8 @@
-import { t as e } from "./telo-DwjLPOlv.js";
+import { t as e } from "./telo-y-Z0dA1r.js";
 import { useEffect as t, useRef as n } from "react";
 import { jsx as r } from "react/jsx-runtime";
 // src/react.tsx
-function i({ mozak: i, sirina: a = 436, klipovi: o, className: s, onClick: c }) {
+function i({ mozak: i, sirina: a, klipovi: o, className: s, onClick: c }) {
 	let l = n(null);
 	return t(() => {
 		let t = e(l.current, i, {

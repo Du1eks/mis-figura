@@ -1,4 +1,4 @@
-import { t as e } from "./telo-DwjLPOlv.js";
+import { t as e } from "./telo-y-Z0dA1r.js";
 // src/mozak.ts
 var t = 4e3, n = {
 	upisano: ["slavi", t],
