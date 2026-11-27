@@ -1,0 +1,20 @@
+// React omotač oko tela: aplikacija drži mozak (da mu javlja događaje), komponenta samo crta miša.
+// const mozak = useMemo(() => napraviMozak(), []);  <MisFigura mozak={mozak} onClick={() => mozak.javi('klik')} />
+import { useEffect, useRef } from 'react'
+import type { Mozak } from './mozak.ts'
+import { napraviTelo } from './telo.ts'
+
+export function MisFigura({ mozak, sirina = 436, klipovi, className, onClick }: {
+  mozak: Mozak
+  sirina?: number
+  klipovi?: string // URL foldera sa klipovima (podrazumevano /klipovi/)
+  className?: string
+  onClick?: () => void
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const telo = napraviTelo(ref.current!, mozak, { sirina, klipovi })
+    return () => telo.unisti()
+  }, [mozak, sirina, klipovi])
+  return <div ref={ref} className={className} onClick={onClick} role={onClick ? 'button' : undefined} aria-label="Miš" />
+}

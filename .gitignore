@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+
+# radni pregledi klipova (u video/ ostaju samo izvorni klipovi)
+video/*
+!video/*-draft.mp4

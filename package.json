@@ -1,0 +1,41 @@
+{
+  "name": "mis-figura",
+  "version": "0.1.0",
+  "description": "Živi miš sa mozgom: Rive telo + TypeScript mozak, za ubacivanje u aplikacije",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc -p . --noEmit false --declaration --emitDeclarationOnly --rewriteRelativeImportExtensions --rootDir src --outDir dist && node -e \"require('fs').rmSync('dist/igraliste.d.ts')\"",
+    "test": "node --test src/mozak.test.ts"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.5"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    }
+  }
+}
