@@ -1,4 +1,6 @@
-# Skida plavu pozadinu sa klipova (video/<ime>-draft.mp4) i pravi providne WebM-ove (public/klipovi/<ime>.webm).
+# Skida plavu pozadinu sa klipova (video/<ime>-draft.mp4) i pravi public/klipovi/<ime>.mp4: običan H.264 dvostruke visine,
+# gore boja, dole providnost kao siva slika ("stacked alpha"). Telo ih spaja WebGL-om; tako miš radi i u Safariju/iOS-u,
+# koji ne crta providnost WebM klipa.
 # Providnost po "plavosti" d = B - max(R, G): pozadina je jako plava (d ~130), sivo krzno i beonjače neutralni (d ~0),
 # pa krzno ostaje potpuno puno (ffmpeg chromakey ga je delimično brisao). Na ivici se plava boja oduzme (despill).
 # Pokretanje: python skripte/kljuc.py [ime ...]   (bez imena: svi klipovi)
@@ -24,14 +26,16 @@ def obradi(ime: str):
     w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries',
                                              'stream=width,height', '-of', 'csv=p=0', str(ulaz)], text=True).strip().split(','))
     citaj = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', str(ulaz), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-    pisi = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{w}x{h}', '-r', '24', '-i', '-',
-                             '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '0', '-crf', '34', '-auto-alt-ref', '0', '-an',
-                             str(IZLAZ / f'{ime}.webm')], stdin=subprocess.PIPE)
+    izlaz = IZLAZ / f'{ime}.mp4'
+    pisi = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h * 2}', '-r', '24', '-i', '-',
+                             '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-preset', 'slow', '-profile:v', 'main',
+                             '-movflags', '+faststart', '-an', str(izlaz)], stdin=subprocess.PIPE)
     kadar = w * h * 3
     while (buf := citaj.stdout.read(kadar)) and len(buf) == kadar:
-        pisi.stdin.write(kljuc(np.frombuffer(buf, np.uint8).reshape(h, w, 3)).tobytes())
+        k = kljuc(np.frombuffer(buf, np.uint8).reshape(h, w, 3))
+        pisi.stdin.write(np.vstack([k[..., :3], np.repeat(k[..., 3:], 3, axis=2)]).tobytes())
     pisi.stdin.close(); pisi.wait(); citaj.wait()
-    print(ime, (IZLAZ / f'{ime}.webm').stat().st_size // 1024, 'KB')
+    print(ime, izlaz.stat().st_size // 1024, 'KB')
 
 
 if __name__ == '__main__':
