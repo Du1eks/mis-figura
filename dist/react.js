@@ -1,4 +1,4 @@
-import { t as e } from "./telo-y-Z0dA1r.js";
+import { t as e } from "./telo-a3dnSRzK.js";
 import { useEffect as t, useRef as n } from "react";
 import { jsx as r } from "react/jsx-runtime";
 // src/react.tsx
